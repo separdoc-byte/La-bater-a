@@ -45,3 +45,8 @@ Los datos faltantes no se reemplazarán por valores inventados.
 ## 7. Reproducibilidad
 
 Otra persona podrá reproducir la recolección siguiendo el protocolo descrito, utilizando el mismo dispositivo, un cargador identificado y un intervalo de medición de cinco minutos.
+
+
+## Enlace Base de datos usada: (Randomized Battery Usage NASA)
+
+https://data.nasa.gov/docs/legacy/ames/2.Battery_Uniform_Distribution_Discharge_Room_Temp_DataSet_2Post.zip
