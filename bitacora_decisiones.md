@@ -100,3 +100,21 @@ B'(t) = 0,2
 
 Las decisiones podrán actualizarse a medida que avance el proyecto. Cada modificación deberá incluir la fecha, la razón del cambio y su efecto sobre el procedimiento experimental.
 
+
+## Semana 4 – Cierre
+
+Decisión: respuesta a la pregunta de partida. Deja de valer la pena esperar a partir de ≈ 92 % de batería (t* ≈ 84 min según el modelo; 70–76 min según los datos crudos), con umbral u = 0,3 %/min.
+
+Argumento de cálculo: cruce de umbral. P'(t) = P∞·k·e^(−kt) es estrictamente decreciente (P'' < 0), así que no hay extremo ni inflexión. t* = (1/k)·ln(P∞k/u); P* = P∞ − u/k.
+El umbral es una decisión nuestra, no un dato. Con u = 0,2 → ≈ 95–96 %; con u = 0,5 → ≈ 84–91 %.
+
+Familia elegida: saturación exponencial. Descartada: logística.
+
+Recalculada con la logística: t* ≈ 72 min, P* ≈ 93,9 % (Δ ≈ 12 min, ≈ 2 puntos). La conclusión no cambia.
+Razón de elegir: arranca en 0 %, 2 parámetros interpretables, ecuación P' = k(P∞ − P) con razón física. La logística tiene menor MAE (1,89 vs 2,95 %) pero su fase de arranque no aparece en los datos.
+
+Límite t → ∞: P∞ = 103,4 % > 100 %: sin sentido físico. El modelo supera 100 % desde t ≈ 131 min. Se usa solo dentro de 45–160 min.
+
+Dato vs supuesto: dato = pares (t, %) de 3 ciclos. Supuestos = una sola curva para los 3 ciclos, familia exponencial, umbral 0,3 %/min, porcentaje relativo a cada ciclo, que la celda de laboratorio ilustra el celular.
+
+Pendiente: confrontar con las predicciones a mano de la semana 1 (tabla en el cuaderno).
