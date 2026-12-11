@@ -103,18 +103,26 @@ Las decisiones podrán actualizarse a medida que avance el proyecto. Cada modifi
 
 ## Semana 4 – Cierre
 
-Decisión: respuesta a la pregunta de partida. Deja de valer la pena esperar a partir de ≈ 92 % de batería (t* ≈ 84 min según el modelo; 70–76 min según los datos crudos), con umbral u = 0,3 %/min.
 
-Argumento de cálculo: cruce de umbral. P'(t) = P∞·k·e^(−kt) es estrictamente decreciente (P'' < 0), así que no hay extremo ni inflexión. t* = (1/k)·ln(P∞k/u); P* = P∞ − u/k.
-El umbral es una decisión nuestra, no un dato. Con u = 0,2 → ≈ 95–96 %; con u = 0,5 → ≈ 84–91 %.
+Datos. Base: reporte experimental del Redmi 12 5G (GaN 20 W, 90 min, ≈ 5 % → 95 %, +5 pp cada 5 min). Contraste: celda Li-ion de la NASA. Los 19 puntos del Redmi están reconstruidos del patrón comunicado (no hay tabla de lecturas originales).
 
-Familia elegida: saturación exponencial. Descartada: logística.
+Decisión: familia. Elegida: lineal B(t)=5+t (B'=1 pp/min). Descartada: saturación exponencial.
 
-Recalculada con la logística: t* ≈ 72 min, P* ≈ 93,9 % (Δ ≈ 12 min, ≈ 2 puntos). La conclusión no cambia.
-Razón de elegir: arranca en 0 %, 2 parámetros interpretables, ecuación P' = k(P∞ − P) con razón física. La logística tiene menor MAE (1,89 vs 2,95 %) pero su fase de arranque no aparece en los datos.
+Ambas tienen error ≈ 0, así que el error no decide.
+Razón: la lineal tiene parámetros con significado (m = velocidad, b = % inicial); la exponencial solo imita la recta con B∞ ≈ 10⁵ % y k ≈ 10⁻⁶ 1/min, y el frenado que la justifica físicamente no aparece hasta 95 %.
 
-Límite t → ∞: P∞ = 103,4 % > 100 %: sin sentido físico. El modelo supera 100 % desde t ≈ 131 min. Se usa solo dentro de 45–160 min.
+Decisión: respuesta a la pregunta. Con los datos propios, el ritmo (1 pp/min) nunca baja del umbral de 0,2 pp/min entre 5 % y 95 %: no se alcanzó el punto de "no vale la pena". El contraste NASA ubica el cruce hacia 94,5–95,7 % (hipótesis, no medición propia).
 
-Dato vs supuesto: dato = pares (t, %) de 3 ciclos. Supuestos = una sola curva para los 3 ciclos, familia exponencial, umbral 0,3 %/min, porcentaje relativo a cada ciclo, que la celda de laboratorio ilustra el celular.
+Argumento de cálculo: B'(t)=1 constante → sin extremo, sin inflexión, sin cruce en [0, 90] min.
+Con la familia descartada: tampoco hay cruce en el rango medido; la respuesta no cambia.
+Umbral 0,2 pp/min: decisión nuestra (el mismo de la predicción de la semana 1).
 
-Pendiente: confrontar con las predicciones a mano de la semana 1 (tabla en el cuaderno).
+Límite t → ∞. Lineal → +∞ (supera 100 % desde t = 95 min); exponencial → ~10⁵ %. Sin sentido físico: el modelo solo vale dentro del intervalo medido.
+
+Intervalo de validez. 0–90 min (5–95 %).
+
+Dato vs supuesto. Dato: dispositivo, cargador, duración, 95 % final medido, patrón +5/5 min. Supuesto: 5 % inicial exacto, linealidad entre lecturas, representatividad de una sola prueba, umbral, que la NASA ilustra el tramo > 95 %.
+
+Predicciones de la semana 1. Ritmo inicial: predijimos 1,3, observamos 1,0 (sobreestimado). Cruce del umbral: predijimos ≈ 120 min y 75–80 %; en el Redmi no ocurre antes de 90 min ni de 95 %. Acertamos en que el ritmo baja al acercarse al 100 %, pero no en que lo hiciera desde el inicio.
+
+Pendiente. Repetir la carga hasta 100 % con tabla de lecturas.
