@@ -100,6 +100,86 @@ B'(t) = 0,2
 
 Las decisiones podrán actualizarse a medida que avance el proyecto. Cada modificación deberá incluir la fecha, la razón del cambio y su efecto sobre el procedimiento experimental.
 
+Semana 1 — La pregunta y los datos
+13 al 20 de noviembre de 2026 · Hitos H0 y H1
+
+Objetivo: Definir el fenómeno que íbamos a estudiar, establecer la pregunta del proyecto y determinar cómo conseguiríamos los datos.
+
+Durante esta semana seleccionamos como fenómeno de estudio el proceso de carga de la batería de un celular Xiaomi Redmi 12 5G. Elegimos este tema porque es una situación cotidiana que permite aplicar conceptos de cálculo diferencial para analizar cómo cambia el porcentaje de batería con respecto al tiempo y cómo varía la velocidad de carga.
+
+Definimos dos variables principales: el tiempo transcurrido en minutos como variable independiente y el porcentaje de batería como variable dependiente.
+
+Inicialmente planteamos realizar dos ciclos de carga utilizando el mismo celular, cargador y cable, registrando el porcentaje de batería cada cinco minutos y manteniendo la pantalla apagada para evitar variaciones innecesarias.
+
+También establecimos criterios para revisar los datos, como comprobar que los porcentajes estuvieran entre 0 % y 100 %, verificar los tiempos, identificar registros duplicados y conservar las mediciones originales.
+
+Finalmente, planteamos un umbral de 0,2 puntos porcentuales por minuto para determinar cuándo la velocidad de carga sería demasiado baja como para considerar conveniente seguir esperando.
+
+Resultado de la semana: Quedó definido el fenómeno, las variables, el procedimiento experimental inicial y los criterios de limpieza de datos. También comenzamos a organizar las decisiones del proyecto en el archivo bitacora_decisiones.md.
+
+Semana 2 — El modelo
+21 al 27 de noviembre de 2026 · Hito H2
+
+Objetivo: Representar matemáticamente el comportamiento de la carga de una batería y comparar diferentes modelos.
+
+Durante esta semana comenzamos trabajando con Python y las bibliotecas Pandas, NumPy, Matplotlib y SciPy para cargar los datos, organizarlos y representarlos gráficamente.
+
+Primero realizamos las gráficas del porcentaje de carga en función del tiempo, observando el comportamiento de los ciclos de carga de la batería utilizados como referencia de la NASA.
+
+Después trabajamos con dos modelos matemáticos: el exponencial y el logístico. Utilizamos curve_fit de SciPy para encontrar los parámetros de cada función y calcular el error absoluto medio (MAE).
+
+Los resultados obtenidos fueron:
+- Modelo exponencial: porcentaje límite aproximado de 103,37 %, constante de crecimiento de 0,02604 min⁻¹ y error MAE de 2,95 %.
+- Modelo logístico: límite aproximado de 98,23 %, tasa de crecimiento de 0,07277 min⁻¹, punto central de 29,79 minutos y error MAE de 1,89 %.
+Al comparar los resultados observamos que el modelo logístico presentaba un menor error y representaba mejor el comportamiento de saturación de la carga.
+
+Por esta razón, consideramos que el modelo logístico era una mejor representación de los datos de referencia, ya que una batería tiene una capacidad máxima y su crecimiento no puede continuar indefinidamente.
+
+Resultado de la semana: Conseguimos representar gráficamente los datos, ajustar dos familias de funciones, calcular sus errores y justificar la elección del modelo logístico para los datos de referencia.
+
+Evidencia: laBateriaWeek2.ipynb, ajustes y resultados de los modelos.
+
+Semana 3 — La derivada
+28 de noviembre al 3 de diciembre de 2026 · Hito H3
+
+Objetivo: Analizar la velocidad de carga mediante tasas de cambio promedio y derivadas.
+
+Durante esta semana trabajamos con las tasas de cambio promedio para estudiar cuánto aumentaba el porcentaje de batería en relación con el tiempo.
+
+Utilizamos las diferencias entre los valores consecutivos de las mediciones para calcular:
+\[
+\frac{\Delta y}{\Delta t}
+\]
+
+También comparamos los resultados utilizando intervalos más amplios de diez minutos. Observamos que al aumentar los intervalos la gráfica se suavizaba, pero se perdía precisión para identificar el momento exacto en el que comenzaba a disminuir la velocidad de carga.
+
+Posteriormente trabajamos con un modelo exponencial de la forma:
+\[
+f(t)=P_{\infty}(1-e^{-kt})
+\]
+
+Realizamos la derivación matemática a mano y utilizamos SymPy para comprobar el resultado.
+
+La derivada obtenida fue:
+\[
+f'(t)=P_{\infty}ke^{-kt}
+\]
+
+Esta expresión representa la velocidad instantánea de carga, medida en puntos porcentuales por minuto.
+
+Para comprobar el comportamiento de la derivada escogimos el instante \(a=45\) minutos. Obtuvimos:
+\[
+f'(45)\approx0,833946
+\]
+
+Esto significa que, según el modelo utilizado en este análisis, alrededor de los 45 minutos la batería estaba aumentando aproximadamente 0,834 puntos porcentuales por minuto.
+
+Finalmente, comparamos la derivada con el cociente incremental para comprobar que los valores se aproximaban al mismo resultado.
+
+Resultado de la semana: Aplicamos las tasas de cambio promedio, realizamos la derivación del modelo exponencial y utilizamos herramientas de Python para verificar matemáticamente los resultados.
+
+Evidencia: LaBateriaWeek3.ipynb, tasas promedio, derivación y cociente incremental.
+
 
 ## Semana 4 – Cierre
 
